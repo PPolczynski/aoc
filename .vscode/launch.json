@@ -1,0 +1,28 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "AoC: Run puzzle",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/main.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "args": ["--year", "${input:aocYear}", "--day", "${input:aocDay}"]
+    }
+  ],
+  "inputs": [
+    {
+      "id": "aocYear",
+      "type": "promptString",
+      "description": "Puzzle year",
+      "default": "2025"
+    },
+    {
+      "id": "aocDay",
+      "type": "promptString",
+      "description": "Puzzle day (e.g. 1)",
+      "default": "1"
+    }
+  ]
+}
