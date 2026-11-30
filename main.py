@@ -7,7 +7,7 @@ from puzzle import Solver, Client
 
 
 def get_config_value(key: str, arg_value: Optional[str] = None) -> Optional[str]:
-    """Consolidated configuration lookup: Args > Env > config.ini > .env"""
+    """Look up configuration in CLI arguments, then config.ini."""
     if arg_value:
         return arg_value
 

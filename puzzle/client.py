@@ -48,7 +48,7 @@ class Client:
     def _fetch_input(self, year: str, day: str) -> str | None:
         if not self._token:
             print(
-                f"[Puzzle] Error: AOC session token is required to fetch input for year {year} day {day}. Provide it via -token, AOC_SESSION_TOKEN env var, or .env file."
+                f"[Puzzle] Error: AOC session token is required to fetch input for year {year} day {day}. Provide it via --token or AOC_SESSION_TOKEN in the [AOC] section of config.ini."
             )
             return None
 
