@@ -57,8 +57,12 @@ def _part2(diagram: Matrix) -> int:
     return 1 + dfs(start)
 
 
-solution = Solution("Laboratories", "7", "2025",
-                    part1=_part1,
-                    part2=_part2,
-                    part1_preprocess=_preprocess,
-                    part2_preprocess=_preprocess)
+solution = Solution(
+    "Laboratories",
+    "7",
+    "2025",
+    part1=_part1,
+    part2=_part2,
+    part1_preprocess=_preprocess,
+    part2_preprocess=_preprocess,
+)

@@ -48,5 +48,6 @@ class TrieTestCase(unittest.TestCase):
         print(trie.stats_with("mobile"))
         self.assertEqual(len(trie.stats_with("mobile")), 1)
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     unittest.main()

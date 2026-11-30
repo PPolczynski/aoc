@@ -1,11 +1,13 @@
 from puzzle import Solution
 
+
 def _preprocess(input_data: str) -> tuple[list[str], list[str]]:
     parts = input_data.split("\n\n")
     if len(parts) < 2:
         return [], []
     known_str, graph_str = parts
     return known_str.splitlines(), graph_str.splitlines()
+
 
 def _part1(data: tuple[list[str], list[str]]) -> any:
     known, graph = data
@@ -14,15 +16,17 @@ def _part1(data: tuple[list[str], list[str]]) -> any:
     gates = CrossedWires(known, graph)
     return gates.get_z_gets_decimal()
 
+
 def _part2(data: tuple[list[str], list[str]]) -> any:
-    #https://en.wikipedia.org/wiki/Adder_(electronics)
-    #rules to follow to fix the graph manually
+    # https://en.wikipedia.org/wiki/Adder_(electronics)
+    # rules to follow to fix the graph manually
     """
     known, graph = data
     gates = CrossedWires(known, graph)
     return gates.part2()
     """
     return "Commented out for CLI - requires manual intervention"
+
 
 solution = Solution(
     "Crossed Wires",
@@ -31,8 +35,9 @@ solution = Solution(
     part1=_part1,
     part2=_part2,
     part1_preprocess=_preprocess,
-    part2_preprocess=_preprocess
+    part2_preprocess=_preprocess,
 )
+
 
 class CrossedWires:
     def __init__(self, known, graph):
@@ -81,8 +86,8 @@ class CrossedWires:
             self.bfs(f"z{fail_idx:0>2}")
             print(f"next gate z{fail_idx + 1:0>2}")
             self.bfs(f"z{fail_idx + 1:0>2}")
-            a,b = input("give , separated pair to switch\n").strip().split(",")
-            self.swap(a,b)
+            a, b = input("give , separated pair to switch\n").strip().split(",")
+            self.swap(a, b)
             is_valid, new_fail_idx = self.validate()
             if not is_valid and new_fail_idx <= fail_idx:
                 print("wrong gates, reverting...")
@@ -92,21 +97,25 @@ class CrossedWires:
                 fixes.append(b)
         return ",".join(sorted(fixes))
 
-
     def validate(self):
-        if (not self.validate_for_input(1, 0)
+        if (
+            not self.validate_for_input(1, 0)
             or not self.validate_for_input(0, 1)
-            or not self.validate_for_input(1,1)):
+            or not self.validate_for_input(1, 1)
+        ):
             return False, 0
         else:
             bits_input = len(self._z_gates) - 1
             for idx in range(1, bits_input):
                 combinations = [
-                    (2**idx, 0), #10  00 -> 10
-                    (0, 2 ** idx), #00 10 -> 10
-                    (2**idx, 2**idx), #10 10 ->100
-                    (2**idx + 2**(idx - 1), 2**(idx - 1)), #11 01 -> 100 first two cases should cover reverse situation
-                    (2**idx + 2**(idx - 1), 2**idx + 2**(idx - 1))  #11 11 -> 110
+                    (2**idx, 0),  # 10  00 -> 10
+                    (0, 2**idx),  # 00 10 -> 10
+                    (2**idx, 2**idx),  # 10 10 ->100
+                    (
+                        2**idx + 2 ** (idx - 1),
+                        2 ** (idx - 1),
+                    ),  # 11 01 -> 100 first two cases should cover reverse situation
+                    (2**idx + 2 ** (idx - 1), 2**idx + 2 ** (idx - 1)),  # 11 11 -> 110
                 ]
                 for x, y in combinations:
                     if not self.validate_for_input(x, y):

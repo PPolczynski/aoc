@@ -9,7 +9,10 @@ _N_LARGEST_CIRCUITS = 3
 
 def _preprocess(data: str) -> list[tuple[int, int, int]]:
     pattern = r"\d+"
-    return [(int(x), int(y), int(z)) for x, y, z in [re.findall(pattern, line) for line in data.splitlines()]]
+    return [
+        (int(x), int(y), int(z))
+        for x, y, z in [re.findall(pattern, line) for line in data.splitlines()]
+    ]
 
 
 def distance(a: tuple[int, int, int], b: tuple[int, int, int]) -> float:
@@ -19,7 +22,7 @@ def distance(a: tuple[int, int, int], b: tuple[int, int, int]) -> float:
 def _part1(boxes: list[tuple[int, int, int]]) -> int:
     connections = []
     for idx, box in enumerate(boxes):
-        for other_box in boxes[idx + 1:]:
+        for other_box in boxes[idx + 1 :]:
             connections.append((distance(box, other_box), box, other_box))
     heapq.heapify(connections)
     circuits, point_circuit_id = dict(), dict()
@@ -29,11 +32,15 @@ def _part1(boxes: list[tuple[int, int, int]]) -> int:
             raise RuntimeError("malformed input: not enough connections")
         l, a, b = heapq.heappop(connections)
         if (a in point_circuit_id) != (b in point_circuit_id):
-            circuit_id = point_circuit_id[a] if a in point_circuit_id else point_circuit_id[b]
+            circuit_id = (
+                point_circuit_id[a] if a in point_circuit_id else point_circuit_id[b]
+            )
             circuits[circuit_id] |= {a, b}
             point_circuit_id[a], point_circuit_id[b] = circuit_id, circuit_id
         elif a in point_circuit_id and b in point_circuit_id:
-            if point_circuit_id[a] == point_circuit_id[b]:  # already connected indirectly
+            if (
+                point_circuit_id[a] == point_circuit_id[b]
+            ):  # already connected indirectly
                 continue
             a_id, b_id = point_circuit_id[a], point_circuit_id[b]
             circuits[a_id] = circuits[a_id] | circuits[b_id]
@@ -55,7 +62,7 @@ def _part1(boxes: list[tuple[int, int, int]]) -> int:
 def _part2(boxes: list[tuple[int, int, int]]) -> int:
     connections = []
     for idx, box in enumerate(boxes):
-        for other_box in boxes[idx + 1:]:
+        for other_box in boxes[idx + 1 :]:
             connections.append((distance(box, other_box), box, other_box))
     heapq.heapify(connections)
     circuits, point_circuit_id = dict(), dict()
@@ -64,11 +71,15 @@ def _part2(boxes: list[tuple[int, int, int]]) -> int:
     while len(connections) > 0:
         l, a, b = heapq.heappop(connections)
         if (a in point_circuit_id) != (b in point_circuit_id):
-            circuit_id = point_circuit_id[a] if a in point_circuit_id else point_circuit_id[b]
+            circuit_id = (
+                point_circuit_id[a] if a in point_circuit_id else point_circuit_id[b]
+            )
             circuits[circuit_id] |= {a, b}
             point_circuit_id[a], point_circuit_id[b] = circuit_id, circuit_id
         elif a in point_circuit_id and b in point_circuit_id:
-            if point_circuit_id[a] == point_circuit_id[b]:  # already connected indirectly
+            if (
+                point_circuit_id[a] == point_circuit_id[b]
+            ):  # already connected indirectly
                 continue
             a_id, b_id = point_circuit_id[a], point_circuit_id[b]
             circuits[a_id] = circuits[a_id] | circuits[b_id]
@@ -85,8 +96,12 @@ def _part2(boxes: list[tuple[int, int, int]]) -> int:
     return last_connection[0][0] * last_connection[1][0]
 
 
-solution = Solution("Playground", "8", "2025",
-                    part1=_part1,
-                    part2=_part2,
-                    part1_preprocess=_preprocess,
-                    part2_preprocess=_preprocess)
+solution = Solution(
+    "Playground",
+    "8",
+    "2025",
+    part1=_part1,
+    part2=_part2,
+    part1_preprocess=_preprocess,
+    part2_preprocess=_preprocess,
+)

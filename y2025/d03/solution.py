@@ -37,8 +37,12 @@ def _part2(banks: list[list[int]]) -> int:
     return sum([max_subsequence_of_length_value(bank, 12) for bank in banks])
 
 
-solution = Solution("Lobby ", "3", "2025",
-                    part1=_part1,
-                    part2=_part2,
-                    part1_preprocess=_preprocess,
-                    part2_preprocess=_preprocess)
+solution = Solution(
+    "Lobby ",
+    "3",
+    "2025",
+    part1=_part1,
+    part2=_part2,
+    part1_preprocess=_preprocess,
+    part2_preprocess=_preprocess,
+)

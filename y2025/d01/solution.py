@@ -18,8 +18,12 @@ class Rotation:
     full_rotations: int
 
     @classmethod
-    def from_line(cls, line: str) -> 'Rotation':
-        direction, clicks, full_rotations = _direction_to_int[line[:1]], int(line[1:]), 0
+    def from_line(cls, line: str) -> "Rotation":
+        direction, clicks, full_rotations = (
+            _direction_to_int[line[:1]],
+            int(line[1:]),
+            0,
+        )
         if clicks > _range_end:
             full_rotations = clicks // _base
             clicks %= _base
@@ -70,5 +74,12 @@ def _part2(rotations: list[Rotation]) -> any:
     return cnt
 
 
-solution = Solution("Secret Entrance", "1", "2025", part1=_part1, part2=_part2, part1_preprocess=_preprocess,
-                    part2_preprocess=_preprocess)
+solution = Solution(
+    "Secret Entrance",
+    "1",
+    "2025",
+    part1=_part1,
+    part2=_part2,
+    part1_preprocess=_preprocess,
+    part2_preprocess=_preprocess,
+)

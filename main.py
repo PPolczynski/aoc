@@ -24,8 +24,12 @@ def main():
     parser.add_argument("-y", "--year", help="Year to run")
     parser.add_argument("-d", "--day", help="Day to run")
     parser.add_argument("-token", "--token", help="AOC session token")
-    parser.add_argument("-refresh", "--refresh", action="store_true", help="Refresh input data")
-    parser.add_argument("-path", "--path", help="Path to the puzzle data", default="./tmp")
+    parser.add_argument(
+        "-refresh", "--refresh", action="store_true", help="Refresh input data"
+    )
+    parser.add_argument(
+        "-path", "--path", help="Path to the puzzle data", default="./tmp"
+    )
 
     args = parser.parse_args()
 

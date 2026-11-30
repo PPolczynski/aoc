@@ -1,16 +1,20 @@
 from utils.trie import Trie
 from puzzle import Solution
 
+
 def _preprocess(input_data: str) -> list[str]:
     return input_data.splitlines()
+
 
 def _part1(lines: list[str]) -> any:
     onsen = Onsen(lines)
     return onsen.get_possible_designs_count()
 
+
 def _part2(lines: list[str]) -> any:
     onsen = Onsen(lines)
     return onsen.get_all_possible_designs_count()
+
 
 solution = Solution(
     "Linen Layout",
@@ -19,12 +23,13 @@ solution = Solution(
     part1=_part1,
     part2=_part2,
     part1_preprocess=_preprocess,
-    part2_preprocess=_preprocess
+    part2_preprocess=_preprocess,
 )
+
 
 class Onsen:
     def __init__(self, patterns_and_towels: list[str]):
-        towels , _, *patterns  = patterns_and_towels
+        towels, _, *patterns = patterns_and_towels
         self._towels = towels.split(", ")
         self._towels_grouped = dict()
         for towel in self._towels:
@@ -75,6 +80,8 @@ class Onsen:
             for letter in self._towels_grouped.keys():
                 if root.stats_with(letter):
                     for towel in self._towels_grouped[letter]:
-                        total += self.dfs_count(root.get_branch(towel), idx + len(towel), mem)
+                        total += self.dfs_count(
+                            root.get_branch(towel), idx + len(towel), mem
+                        )
             mem[idx] = total
             return total

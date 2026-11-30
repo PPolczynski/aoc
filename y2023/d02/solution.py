@@ -1,24 +1,28 @@
 from puzzle import Solution
 
+
 def _preprocess(input_data: str) -> list[str]:
     return input_data.splitlines()
+
 
 def _part1(lines: list[str]) -> any:
     cube_game = CubeGame([("red", 12), ("green", 13), ("blue", 14)])
     return cube_game.get_sum_possible_id(lines)
 
+
 def _part2(lines: list[str]) -> any:
     cube_game = CubeGame([("red", 12), ("green", 13), ("blue", 14)])
     return cube_game.get_sum_of_power(lines)
 
+
 solution = Solution(
-        "Cube Conundrum",
-        "2",
-        "2023",
-        part1=_part1,
-        part2=_part2,
-        part1_preprocess=_preprocess,
-        part2_preprocess=_preprocess
+    "Cube Conundrum",
+    "2",
+    "2023",
+    part1=_part1,
+    part2=_part2,
+    part1_preprocess=_preprocess,
+    part2_preprocess=_preprocess,
 )
 
 
@@ -47,7 +51,9 @@ class CubeGame:
             sum_power += power_of_min_set
         return sum_power
 
-    def _get_minimal_possible_set(self, draws: list[list[tuple[str, int]]]) -> list[tuple[str, int]]:
+    def _get_minimal_possible_set(
+        self, draws: list[list[tuple[str, int]]]
+    ) -> list[tuple[str, int]]:
         min_set_dict = dict()
         for color in self._cubes.keys():
             min_set_dict[color] = 0
@@ -60,7 +66,9 @@ class CubeGame:
         return min_set
 
     def _get_is_game_possible(self, draws: list[list[tuple[str, int]]]) -> bool:
-        return all([all([cnt <= self._cubes[color] for color, cnt in draw]) for draw in draws])
+        return all(
+            [all([cnt <= self._cubes[color] for color, cnt in draw]) for draw in draws]
+        )
 
     @staticmethod
     def _parse_game_record(game_record) -> tuple[int, list[list[tuple[str, int]]]]:

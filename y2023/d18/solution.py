@@ -28,20 +28,10 @@ _corners = {
     "R": {
         "U": "J",
         "D": "7",
-    }
+    },
 }
-_edges = {
-    "U": "|",
-    "D": "|",
-    "L": "-",
-    "R": "-"
-}
-_hex_to_direction = {
-    "0": "R",
-    "1": "D",
-    "2": "L",
-    "3": "U"
-}
+_edges = {"U": "|", "D": "|", "L": "-", "R": "-"}
+_hex_to_direction = {"0": "R", "1": "D", "2": "L", "3": "U"}
 
 
 @dataclass(frozen=True)
@@ -56,11 +46,7 @@ def _preprocess(input_data: str) -> list[Instruction]:
     instructions = []
     for line in lines:
         direction, steps, _ = line.split(" ")
-        instructions.append(
-            Instruction(
-                direction,
-                _move_map[direction],
-                int(steps)))
+        instructions.append(Instruction(direction, _move_map[direction], int(steps)))
     return instructions
 
 
@@ -72,11 +58,7 @@ def _preprocess_part_2(input_data: str) -> list[Instruction]:
         v = color[2:-1]
         steps = int(v[:-1], 16)
         direction = _hex_to_direction[v[-1:]]
-        instructions.append(
-            Instruction(
-                direction,
-                _move_map[direction],
-                int(steps)))
+        instructions.append(Instruction(direction, _move_map[direction], int(steps)))
     return instructions
 
 
@@ -128,8 +110,12 @@ def simulate(instructions: list[Instruction]):
             m[(x - min_x, y - min_y)] = _edges[ins.direction]
             cnt += 1
         if idx < len(instructions) - 1:
-            m[(x - min_x, y - min_y)] = _corners[ins.direction][instructions[idx + 1].direction]
-    m[(x - min_x, y - min_y)] = _corners[instructions[-1].direction][instructions[0].direction]
+            m[(x - min_x, y - min_y)] = _corners[ins.direction][
+                instructions[idx + 1].direction
+            ]
+    m[(x - min_x, y - min_y)] = _corners[instructions[-1].direction][
+        instructions[0].direction
+    ]
 
     for i, row in enumerate(m.iterate_row()):
         # https://en.wikipedia.org/wiki/Point_in_polygon
@@ -153,5 +139,5 @@ solution = Solution(
     part1=_part1,
     part2=_part2,
     part1_preprocess=_preprocess,
-    part2_preprocess=_preprocess_part_2
+    part2_preprocess=_preprocess_part_2,
 )

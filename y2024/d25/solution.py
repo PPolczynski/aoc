@@ -2,16 +2,20 @@ from puzzle import Solution
 
 _pin = "#"
 
+
 def _preprocess(input_data: str) -> list[list[str]]:
     blocks = input_data.strip().split("\n\n")
     return [block.splitlines() for block in blocks]
+
 
 def _part1(locks_and_keys: list[list[str]]) -> any:
     locks = Locks(locks_and_keys)
     return locks.get_fitting_keys_count()
 
+
 def _part2(input_data: any) -> any:
     return "MERRY CHRISTMAS!"
+
 
 solution = Solution(
     "Code Chronicle",
@@ -20,8 +24,9 @@ solution = Solution(
     part1=_part1,
     part2=_part2,
     part1_preprocess=_preprocess,
-    part2_preprocess=_preprocess
+    part2_preprocess=_preprocess,
 )
+
 
 class Locks:
     def __init__(self, locks_and_keys: list[list[str]]):
@@ -43,5 +48,7 @@ class Locks:
         count = 0
         for lock in self._locks:
             for key in self._keys:
-                count += 1 if all([l_p + k_p <= 5 for l_p, k_p in zip(lock, key)]) else 0
+                count += (
+                    1 if all([l_p + k_p <= 5 for l_p, k_p in zip(lock, key)]) else 0
+                )
         return count

@@ -14,7 +14,11 @@ class Matrix:
 
     def __getitem__(self, coordinates: tuple[int, int]):
         x, y = coordinates
-        return self._matrix[y][x] if not self.is_out_of_bounds(coordinates) else self._default
+        return (
+            self._matrix[y][x]
+            if not self.is_out_of_bounds(coordinates)
+            else self._default
+        )
 
     def __setitem__(self, coordinates: tuple[int, int], value):
         x, y = coordinates
@@ -77,4 +81,6 @@ class Matrix:
 
     @staticmethod
     def get_empty(len_x, len_y, empty_value, default=""):
-        return Matrix([[empty_value for _ in range(len_x)] for _ in range(len_y)], default=default)
+        return Matrix(
+            [[empty_value for _ in range(len_x)] for _ in range(len_y)], default=default
+        )

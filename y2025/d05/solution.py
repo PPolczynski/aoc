@@ -29,8 +29,12 @@ def _part2(data: tuple[list[Range], list[int]]) -> int:
     return sum(len(r) for r in Range.simplify_ranges(ranges))
 
 
-solution = Solution("Cafeteria", "5", "2025",
-                    part1=_part1,
-                    part2=_part2,
-                    part1_preprocess=_preprocess,
-                    part2_preprocess=_preprocess)
+solution = Solution(
+    "Cafeteria",
+    "5",
+    "2025",
+    part1=_part1,
+    part2=_part2,
+    part1_preprocess=_preprocess,
+    part2_preprocess=_preprocess,
+)

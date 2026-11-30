@@ -5,16 +5,20 @@ from puzzle import Solution
 _keypad_numeric = "NUMERIC"
 _keypad_directional = "DIRECTIONAL"
 
+
 def _preprocess(input_data: str) -> list[str]:
     return input_data.splitlines()
+
 
 def _part1(lines: list[str]) -> any:
     keypad = Keypads()
     return keypad.get_codes_complexity(lines, 2)
 
+
 def _part2(lines: list[str]) -> any:
     keypad = Keypads()
     return keypad.get_codes_complexity(lines, 25)
+
 
 solution = Solution(
     "Keypad Conundrum",
@@ -23,90 +27,35 @@ solution = Solution(
     part1=_part1,
     part2=_part2,
     part1_preprocess=_preprocess,
-    part2_preprocess=_preprocess
+    part2_preprocess=_preprocess,
 )
 
 _keypad = {
-    "NUMERIC" : {
-        "A": {
-            "0": "<",
-            "3": "^"
-        },
-        "0": {
-            "A": ">",
-            "2": "^"
-        },
-        "3": {
-            "A": "v",
-            "2": "<",
-            "6": "^"
-        },
-        "2": {
-            "0": "v",
-            "1": "<",
-            "5": "^",
-            "3": ">"
-        },
-        "1": {
-            "4": "^",
-            "2": ">"
-        },
-        "6": {
-            "5": "<",
-            "9": "^",
-            "3": "v"
-        },
-        "5": {
-            "4": "<",
-            "8": "^",
-            "6": ">",
-            "2": "v"
-        },
-        "4": {
-            "7": "^",
-            "5": ">",
-            "1": "v"
-        },
-        "9": {
-            "8": "<",
-            "6": "v"
-        },
-        "8": {
-            "7": "<",
-            "9": ">",
-            "5": "v"
-        },
-        "7": {
-            "8": ">",
-            "4": "v"
-        }
+    "NUMERIC": {
+        "A": {"0": "<", "3": "^"},
+        "0": {"A": ">", "2": "^"},
+        "3": {"A": "v", "2": "<", "6": "^"},
+        "2": {"0": "v", "1": "<", "5": "^", "3": ">"},
+        "1": {"4": "^", "2": ">"},
+        "6": {"5": "<", "9": "^", "3": "v"},
+        "5": {"4": "<", "8": "^", "6": ">", "2": "v"},
+        "4": {"7": "^", "5": ">", "1": "v"},
+        "9": {"8": "<", "6": "v"},
+        "8": {"7": "<", "9": ">", "5": "v"},
+        "7": {"8": ">", "4": "v"},
     },
-    "DIRECTIONAL" :  {
-        "A": {
-            "^": "<",
-            ">": "v"
-        },
-        "^": {
-            "A": ">",
-            "v": "v"
-        },
-        ">": {
-            "A": "^",
-            "v": "<"
-        },
-        "v": {
-            "^": "^",
-            ">": ">",
-            "<": "<"
-        },
-        "<": {
-            "v": ">"
-        }
-    }
+    "DIRECTIONAL": {
+        "A": {"^": "<", ">": "v"},
+        "^": {"A": ">", "v": "v"},
+        ">": {"A": "^", "v": "<"},
+        "v": {"^": "^", ">": ">", "<": "<"},
+        "<": {"v": ">"},
+    },
 }
 
 _start = "A"
 _press_button = _start
+
 
 class Keypads:
     def __init__(self):
@@ -114,7 +63,10 @@ class Keypads:
         self._moves_mem = defaultdict(dict)
 
     def _get_shortest_path(self, _keypad_key, _from, _to) -> list[str]:
-        if _keypad_key in self._paths_mem and (_from, _to) in self._paths_mem[_keypad_key]:
+        if (
+            _keypad_key in self._paths_mem
+            and (_from, _to) in self._paths_mem[_keypad_key]
+        ):
             return self._paths_mem[_keypad_key][(_from, _to)]
         graph = _keypad[_keypad_key]
         queue = deque([(_from, [])])
@@ -143,7 +95,7 @@ class Keypads:
         self._paths_mem[_keypad_key][(_from, _to)] = paths
         return paths
 
-    def get_moves(self, keyboard_type: str, sequence : str) :
+    def get_moves(self, keyboard_type: str, sequence: str):
         current = _start
         out = []
         for character in sequence:
@@ -178,4 +130,3 @@ class Keypads:
             length = self._get_sequence_length(code, number_of_robots)
             total += digit * length
         return total
-    

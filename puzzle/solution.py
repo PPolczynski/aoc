@@ -1,19 +1,21 @@
 from typing import Callable
 
+
 def _not_implemented(*arg):
     raise NotImplementedError()
 
 
-class Solution():
-    def __init__(self, 
-                 subject: str, 
-                 day: str, 
-                 year: str, 
-                 part1:Callable = _not_implemented, 
-                 part2:Callable = _not_implemented,
-                 part1_preprocess : Callable|None = None,
-                 part2_preprocess : Callable|None = None,
-                 ):
+class Solution:
+    def __init__(
+        self,
+        subject: str,
+        day: str,
+        year: str,
+        part1: Callable = _not_implemented,
+        part2: Callable = _not_implemented,
+        part1_preprocess: Callable | None = None,
+        part2_preprocess: Callable | None = None,
+    ):
         self._subject = subject
         self._day = day
         self._year = year

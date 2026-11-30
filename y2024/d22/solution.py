@@ -1,14 +1,18 @@
 from collections import deque, defaultdict
 from puzzle import Solution as BaseSolution
 
+
 def _preprocess(input_data: str) -> list[int]:
     return [int(line) for line in input_data.splitlines()]
+
 
 def _part1(secret_numbers: list[int]) -> any:
     return MonkeyMarket.get_nth_secret_number_sum(secret_numbers, 2000)
 
+
 def _part2(secret_numbers: list[int]) -> any:
     return MonkeyMarket.get_max_bananas_sum_after_n_secrets(secret_numbers, 2000)
+
 
 solution = BaseSolution(
     "Monkey Market",
@@ -17,11 +21,11 @@ solution = BaseSolution(
     part1=_part1,
     part2=_part2,
     part1_preprocess=_preprocess,
-    part2_preprocess=_preprocess
+    part2_preprocess=_preprocess,
 )
 
-class MonkeyMarket:
 
+class MonkeyMarket:
     @staticmethod
     def calculate_next_secret(number):
         # 2^6 64
@@ -30,8 +34,8 @@ class MonkeyMarket:
         # 16777216 = 2 ^ 24
         #  x % 2 ^ n == x & (2 ^n-1)
         new_number = (number ^ (number << 6)) & 16777215
-        new_number = (new_number ^ (new_number >> 5) ) & 16777215
-        new_number = (new_number ^ (new_number << 11) ) & 16777215
+        new_number = (new_number ^ (new_number >> 5)) & 16777215
+        new_number = (new_number ^ (new_number << 11)) & 16777215
         return new_number
 
     @staticmethod
@@ -70,4 +74,9 @@ class MonkeyMarket:
 
     @staticmethod
     def get_nth_secret_number_sum(secret_numbers, iterations):
-        return sum([MonkeyMarket.get_nth_secret_number(secret_number, iterations) for secret_number in secret_numbers])
+        return sum(
+            [
+                MonkeyMarket.get_nth_secret_number(secret_number, iterations)
+                for secret_number in secret_numbers
+            ]
+        )

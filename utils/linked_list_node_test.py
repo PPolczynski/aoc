@@ -5,7 +5,7 @@ from .linked_list_node import LinkedListNode
 
 class LinkedListNodeTestCase(unittest.TestCase):
     def test_linked_list_creation(self):
-        values = [1,2,3,4,5]
+        values = [1, 2, 3, 4, 5]
         head, tail = LinkedListNode.get_from_list(values)
         self.assertListEqual(values, head.get_next_values())
         self.assertListEqual(list(reversed(values)), tail.get_previous_values())
@@ -74,7 +74,7 @@ class LinkedListNodeTestCase(unittest.TestCase):
         self.assertEqual(None, head.next)
         self.assertEqual(n0, head.previous)
         self.assertEqual(None, n0.previous)
-        self.assertListEqual([0,1], n0.get_next_values())
+        self.assertListEqual([0, 1], n0.get_next_values())
 
     def test_swap_middle(self):
         mem = dict()
@@ -226,5 +226,6 @@ class LinkedListNodeTestCase(unittest.TestCase):
         self.assertListEqual([4], mem[4].get_next_values())
         self.assertListEqual([4], mem[4].get_previous_values())
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     unittest.main()

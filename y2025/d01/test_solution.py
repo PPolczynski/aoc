@@ -26,15 +26,33 @@ class TestRotation(TestCase):
         self.assertEqual((32, True), Rotation.from_line("L82").rotate_from(14))
 
     def test_rotate_from_with_pass_cnt(self):
-        self.assertEqual((82, 1), Rotation.from_line("L68").rotate_from_with_pass_cnt(50))
-        self.assertEqual((52, 0), Rotation.from_line("L30").rotate_from_with_pass_cnt(82))
-        self.assertEqual((0, 1), Rotation.from_line("R48").rotate_from_with_pass_cnt(52))
+        self.assertEqual(
+            (82, 1), Rotation.from_line("L68").rotate_from_with_pass_cnt(50)
+        )
+        self.assertEqual(
+            (52, 0), Rotation.from_line("L30").rotate_from_with_pass_cnt(82)
+        )
+        self.assertEqual(
+            (0, 1), Rotation.from_line("R48").rotate_from_with_pass_cnt(52)
+        )
         self.assertEqual((95, 0), Rotation.from_line("L5").rotate_from_with_pass_cnt(0))
-        self.assertEqual((55, 1), Rotation.from_line("R60").rotate_from_with_pass_cnt(95))
-        self.assertEqual((0, 1), Rotation.from_line("L55").rotate_from_with_pass_cnt(55))
+        self.assertEqual(
+            (55, 1), Rotation.from_line("R60").rotate_from_with_pass_cnt(95)
+        )
+        self.assertEqual(
+            (0, 1), Rotation.from_line("L55").rotate_from_with_pass_cnt(55)
+        )
         self.assertEqual((99, 0), Rotation.from_line("L1").rotate_from_with_pass_cnt(0))
-        self.assertEqual((0, 1), Rotation.from_line("L99").rotate_from_with_pass_cnt(99))
-        self.assertEqual((14, 0), Rotation.from_line("R14").rotate_from_with_pass_cnt(0))
-        self.assertEqual((32, 1), Rotation.from_line("L82").rotate_from_with_pass_cnt(14))
+        self.assertEqual(
+            (0, 1), Rotation.from_line("L99").rotate_from_with_pass_cnt(99)
+        )
+        self.assertEqual(
+            (14, 0), Rotation.from_line("R14").rotate_from_with_pass_cnt(0)
+        )
+        self.assertEqual(
+            (32, 1), Rotation.from_line("L82").rotate_from_with_pass_cnt(14)
+        )
         # non example
-        self.assertEqual((50, 10), Rotation.from_line("R1000").rotate_from_with_pass_cnt(50))
+        self.assertEqual(
+            (50, 10), Rotation.from_line("R1000").rotate_from_with_pass_cnt(50)
+        )

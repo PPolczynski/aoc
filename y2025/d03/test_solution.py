@@ -17,13 +17,33 @@ class Test(TestCase):
 
     def test_max_subsequence_of_length_value(self):
         # 2
-        self.assertEqual(98, max_subsequence_of_length_value(str_to_list_int("987654321111111"), 2))
-        self.assertEqual(89, max_subsequence_of_length_value(str_to_list_int("811111111111119"), 2))
-        self.assertEqual(78, max_subsequence_of_length_value(str_to_list_int("234234234234278"), 2))
-        self.assertEqual(92, max_subsequence_of_length_value(str_to_list_int("818181911112111"), 2))
+        self.assertEqual(
+            98, max_subsequence_of_length_value(str_to_list_int("987654321111111"), 2)
+        )
+        self.assertEqual(
+            89, max_subsequence_of_length_value(str_to_list_int("811111111111119"), 2)
+        )
+        self.assertEqual(
+            78, max_subsequence_of_length_value(str_to_list_int("234234234234278"), 2)
+        )
+        self.assertEqual(
+            92, max_subsequence_of_length_value(str_to_list_int("818181911112111"), 2)
+        )
         self.assertEqual(22, max_subsequence_of_length_value(str_to_list_int("22"), 2))
         # 12
-        self.assertEqual(987654321111, max_subsequence_of_length_value(str_to_list_int("987654321111111"), 12))
-        self.assertEqual(811111111119, max_subsequence_of_length_value(str_to_list_int("811111111111119"), 12))
-        self.assertEqual(434234234278, max_subsequence_of_length_value(str_to_list_int("234234234234278"), 12))
-        self.assertEqual(888911112111, max_subsequence_of_length_value(str_to_list_int("818181911112111"), 12))
+        self.assertEqual(
+            987654321111,
+            max_subsequence_of_length_value(str_to_list_int("987654321111111"), 12),
+        )
+        self.assertEqual(
+            811111111119,
+            max_subsequence_of_length_value(str_to_list_int("811111111111119"), 12),
+        )
+        self.assertEqual(
+            434234234278,
+            max_subsequence_of_length_value(str_to_list_int("234234234234278"), 12),
+        )
+        self.assertEqual(
+            888911112111,
+            max_subsequence_of_length_value(str_to_list_int("818181911112111"), 12),
+        )

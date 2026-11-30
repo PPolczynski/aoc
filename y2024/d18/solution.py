@@ -6,17 +6,21 @@ from puzzle import Solution
 _wall = "#"
 _adjacent_fields = [(-1, 0), (0, 1), (1, 0), (0, -1)]
 
+
 def _preprocess(input_data: str) -> list[str]:
     return input_data.splitlines()
+
 
 def _part1(lines: list[str]) -> any:
     maze = Maze(71, 71, lines)
     return maze.get_shortest_path_length(1024)
 
+
 def _part2(lines: list[str]) -> any:
     maze = Maze(71, 71, lines)
     res = maze.get_last_coordinate_before_inescapable()
     return f"{res[0]},{res[1]}"
+
 
 solution = Solution(
     "RAM Run",
@@ -25,14 +29,17 @@ solution = Solution(
     part1=_part1,
     part2=_part2,
     part1_preprocess=_preprocess,
-    part2_preprocess=_preprocess
+    part2_preprocess=_preprocess,
 )
+
 
 class Maze:
     def __init__(self, len_x, len_y, falling_bytes: list[str]):
         self._len_x = len_x
         self._len_y = len_y
-        self._falling_bytes = [tuple(map(int, f_byte.split(","))) for f_byte in falling_bytes]
+        self._falling_bytes = [
+            tuple(map(int, f_byte.split(","))) for f_byte in falling_bytes
+        ]
         self._start = (0, 0)
         self._end = (len_x - 1, len_y - 1)
 
@@ -44,9 +51,7 @@ class Maze:
         visited = set()
         while points:
             length, point = points.pop()
-            if (maze.is_out_of_bounds(point)
-                    or maze[point] == _wall
-                    or point in visited):
+            if maze.is_out_of_bounds(point) or maze[point] == _wall or point in visited:
                 continue
             elif point == self._end:
                 return length

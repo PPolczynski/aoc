@@ -22,13 +22,19 @@ class Equation:
             return math.prod(self.values)
 
     @classmethod
-    def from_lines(cls, lines: list[str], idx_start: int, idx_end: int) -> 'Equation':
+    def from_lines(cls, lines: list[str], idx_start: int, idx_end: int) -> "Equation":
         values = [int(line[idx_start:idx_end].strip()) for line in lines[:-1]]
-        op = Operation.ADD if lines[-1][idx_start:idx_end].strip() == Operation.ADD.value else Operation.MULTIPLY
+        op = (
+            Operation.ADD
+            if lines[-1][idx_start:idx_end].strip() == Operation.ADD.value
+            else Operation.MULTIPLY
+        )
         return cls(values, op)
 
     @classmethod
-    def from_lines_by_columns(cls, lines: list[str], idx_start: int, idx_end: int) -> 'Equation':
+    def from_lines_by_columns(
+        cls, lines: list[str], idx_start: int, idx_end: int
+    ) -> "Equation":
         values = []
         for idx in range(idx_start, idx_end):
             v = 0
@@ -37,7 +43,11 @@ class Equation:
                     v *= 10
                     v += int(line[idx])
             values.append(v)
-        op = Operation.ADD if lines[-1][idx_start:idx_end].strip() == Operation.ADD.value else Operation.MULTIPLY
+        op = (
+            Operation.ADD
+            if lines[-1][idx_start:idx_end].strip() == Operation.ADD.value
+            else Operation.MULTIPLY
+        )
         return cls(values, op)
 
 
@@ -60,8 +70,12 @@ def _part1(equations: list[Equation]) -> int:
     return sum([equation.result() for equation in equations])
 
 
-solution = Solution("Trash Compactor", "6", "2025",
-                    part1=_part1,
-                    part2=_part1,
-                    part1_preprocess=_preprocess(Equation.from_lines),
-                    part2_preprocess=_preprocess(Equation.from_lines_by_columns))
+solution = Solution(
+    "Trash Compactor",
+    "6",
+    "2025",
+    part1=_part1,
+    part2=_part1,
+    part1_preprocess=_preprocess(Equation.from_lines),
+    part2_preprocess=_preprocess(Equation.from_lines_by_columns),
+)

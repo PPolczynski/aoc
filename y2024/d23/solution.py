@@ -1,16 +1,20 @@
 from collections import defaultdict
 from puzzle import Solution
 
+
 def _preprocess(input_data: str) -> list[str]:
     return input_data.splitlines()
+
 
 def _part1(lines: list[str]) -> any:
     lan_party = LanParty(lines)
     return lan_party.get_group_connection_filtered()
 
+
 def _part2(lines: list[str]) -> any:
     lan_party = LanParty(lines)
     return lan_party.get_largest_set()
+
 
 solution = Solution(
     "LAN Party",
@@ -19,8 +23,9 @@ solution = Solution(
     part1=_part1,
     part2=_part2,
     part1_preprocess=_preprocess,
-    part2_preprocess=_preprocess
+    part2_preprocess=_preprocess,
 )
+
 
 class LanParty:
     def __init__(self, lines: list[str]):
@@ -35,9 +40,11 @@ class LanParty:
         for computer in self._connections.keys():
             if computer.startswith("t"):
                 for idx, connection in enumerate(self._connections[computer]):
-                    for other_connections in  self._connections[computer][idx + 1:]:
-                        if other_connections in  self._connections[connection]:
-                            list_connections.add(tuple(sorted([computer, connection, other_connections])))
+                    for other_connections in self._connections[computer][idx + 1 :]:
+                        if other_connections in self._connections[connection]:
+                            list_connections.add(
+                                tuple(sorted([computer, connection, other_connections]))
+                            )
         return len(list_connections)
 
     def get_largest_set(self):
@@ -49,7 +56,6 @@ class LanParty:
                 largest = network
         return ",".join(sorted(list(largest)))
 
-
     def _dfs(self, computer, network):
         if computer in network:
             return
@@ -57,4 +63,3 @@ class LanParty:
             network.add(computer)
             for connection in self._connections[computer]:
                 self._dfs(connection, network)
-

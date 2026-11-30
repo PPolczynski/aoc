@@ -4,7 +4,12 @@ from typing import Any, Optional
 
 
 class LinkedListNode:
-    def __init__(self, value: Any, nxt: Optional[LinkedListNode] = None, prev: Optional[LinkedListNode] = None):
+    def __init__(
+        self,
+        value: Any,
+        nxt: Optional[LinkedListNode] = None,
+        prev: Optional[LinkedListNode] = None,
+    ):
         self.next = nxt
         self.previous = prev
         self.value = value
@@ -36,7 +41,7 @@ class LinkedListNode:
         node.next = self.next
         self.next = node
 
-    def swap(self, node: LinkedListNode) ->None:
+    def swap(self, node: LinkedListNode) -> None:
         if self.next == node:
             self.next = node.next
             if self.next:
@@ -78,7 +83,9 @@ class LinkedListNode:
         return out
 
     @staticmethod
-    def get_from_list(values: list[Any]) -> tuple[Optional[LinkedListNode], Optional[LinkedListNode]]:
+    def get_from_list(
+        values: list[Any],
+    ) -> tuple[Optional[LinkedListNode], Optional[LinkedListNode]]:
         if not values:
             return None, None
         dummy = LinkedListNode(0)

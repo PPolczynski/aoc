@@ -196,7 +196,9 @@ def _preprocess(data) -> tuple[dict[str, Workflow], list[Part]]:
             if len(values) == 1:
                 rules.append(Rule("", 0, Operation.NONE, values[0]))
             elif len(values) == 3:
-                operation = Operation.GREATER if rule.find(">") != -1 else Operation.SMALLER
+                operation = (
+                    Operation.GREATER if rule.find(">") != -1 else Operation.SMALLER
+                )
                 field, value, target = values
                 rules.append(Rule(field, int(value), operation, target))
             else:
@@ -212,5 +214,5 @@ solution = Solution(
     part1=_part1,
     part2=_part2,
     part1_preprocess=_preprocess,
-    part2_preprocess=_preprocess
+    part2_preprocess=_preprocess,
 )

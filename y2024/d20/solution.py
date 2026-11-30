@@ -9,16 +9,20 @@ _start = "S"
 _end = "E"
 _adjacent_fields = [(-1, 0), (0, 1), (1, 0), (0, -1)]
 
+
 def _preprocess(input_data: str) -> list[str]:
     return input_data.splitlines()
+
 
 def _part1(lines: list[str]) -> any:
     maze = Maze(lines, 2)
     return maze.get_cheats_count(100)
 
+
 def _part2(lines: list[str]) -> any:
     maze = Maze(lines, 20)
     return maze.get_cheats_count(100)
+
 
 solution = Solution(
     "Race Condition",
@@ -27,16 +31,18 @@ solution = Solution(
     part1=_part1,
     part2=_part2,
     part1_preprocess=_preprocess,
-    part2_preprocess=_preprocess
+    part2_preprocess=_preprocess,
 )
+
 
 def get_grid(start: tuple[int, int], distance: int):
     grid = []
     x, y = start
     for y_offset in range(-distance, distance + 1):
         for x_offset in range(-distance + abs(y_offset), distance - abs(y_offset) + 1):
-           grid.append((x + x_offset, y  + y_offset))
+            grid.append((x + x_offset, y + y_offset))
     return grid
+
 
 class Maze:
     def __init__(self, maze: list[str], cheat_window: int):
@@ -46,11 +52,15 @@ class Maze:
     def _get_path_no_cheating(self):
         start = self._maze.find(_start)[0]
         queue = [start]
-        path = [] #there is only one path in this maze
+        path = []  # there is only one path in this maze
         visited = set()
         while queue:
             position = queue.pop()
-            if self._maze.is_out_of_bounds(position) or self._maze[position] == _wall or position in visited:
+            if (
+                self._maze.is_out_of_bounds(position)
+                or self._maze[position] == _wall
+                or position in visited
+            ):
                 continue
             elif self._maze[position] == _end:
                 path.append(position)
@@ -63,7 +73,7 @@ class Maze:
                     queue.append((x + dx, y + dy))
         return path
 
-    def _cheat(self, start, position_distance,saving_at_least):
+    def _cheat(self, start, position_distance, saving_at_least):
         current_distance_left = position_distance[start]
         x, y = start
         cheats = defaultdict(int)

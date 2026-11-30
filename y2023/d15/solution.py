@@ -2,14 +2,18 @@ from puzzle import Solution as BaseSolution
 import re
 from utils.linked_list_node import LinkedListNode
 
+
 def _preprocess(input_data: str) -> str:
     return input_data.strip()
+
 
 def _part1(input_data: str) -> any:
     return LensLibrary.get_hash_initialization_sequence(input_data)
 
+
 def _part2(input_data: str) -> any:
     return LensLibrary.get_focusing_power_of_configuration(input_data)
+
 
 solution = BaseSolution(
     "Lens Library",
@@ -18,8 +22,9 @@ solution = BaseSolution(
     part1=_part1,
     part2=_part2,
     part1_preprocess=_preprocess,
-    part2_preprocess=_preprocess
+    part2_preprocess=_preprocess,
 )
+
 
 class LensLibrary:
     @staticmethod
@@ -33,8 +38,12 @@ class LensLibrary:
 
     @staticmethod
     def get_hash_initialization_sequence(initialization_sequence: str) -> int:
-        return sum([LensLibrary.get_hash(instruction)
-                    for instruction in initialization_sequence.split(",")])
+        return sum(
+            [
+                LensLibrary.get_hash(instruction)
+                for instruction in initialization_sequence.split(",")
+            ]
+        )
 
     @staticmethod
     def get_focusing_power_of_configuration(lens_configurations: str) -> int:
@@ -57,8 +66,8 @@ class LensLibrary:
                     if not boxes[key].previous and not boxes[key].next:
                         del boxes[key]
                     elif boxes[key] == current:
-                            boxes[key] = current.next
-                            current.detach()
+                        boxes[key] = current.next
+                        current.detach()
                     else:
                         current.detach()
             elif is_addition:
@@ -75,4 +84,3 @@ class LensLibrary:
                     slot_idx += 1
                     head = head.next
         return total_power
-

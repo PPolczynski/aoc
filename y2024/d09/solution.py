@@ -3,16 +3,20 @@ from puzzle import Solution
 
 _empty_space = "."
 
+
 def _preprocess(input_data: str) -> str:
     return input_data.strip()
+
 
 def _part1(disk_space_sizes: str) -> any:
     disk_space = DiskSpace(disk_space_sizes)
     return disk_space.get_fragemented_checksum()
 
+
 def _part2(disk_space_sizes: str) -> any:
     disk_space = DiskSpace(disk_space_sizes)
     return disk_space.get_fragemented_files_checksum()
+
 
 solution = Solution(
     "Disk Fragmenter",
@@ -21,11 +25,11 @@ solution = Solution(
     part1=_part1,
     part2=_part2,
     part1_preprocess=_preprocess,
-    part2_preprocess=_preprocess
+    part2_preprocess=_preprocess,
 )
 
-class DiskSpace:
 
+class DiskSpace:
     def __init__(self, disk_space_sizes: str):
         self._sizes = list(map(int, disk_space_sizes[:]))
 
@@ -86,7 +90,11 @@ class DiskSpace:
                         else:
                             cur_end.swap(cur)
                             cur.value = (size, c_is_file, c_label)
-                            cur_end.insert_after(LinkedListNode((left_over, c_is_file, c_label), None, None))
+                            cur_end.insert_after(
+                                LinkedListNode(
+                                    (left_over, c_is_file, c_label), None, None
+                                )
+                            )
                         cur_end = tmp
                         break
                     else:

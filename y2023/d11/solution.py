@@ -3,16 +3,20 @@ from puzzle import Solution
 
 _galaxy = "#"
 
+
 def _preprocess(input_data: str) -> list[str]:
     return input_data.splitlines()
+
 
 def _part1(galaxy_map_lines: list[str]) -> any:
     galaxy_map = GalaxyMap(galaxy_map_lines, 2)
     return galaxy_map.get_galaxy_distance_sum()
 
+
 def _part2(galaxy_map_lines: list[str]) -> any:
     galaxy_map = GalaxyMap(galaxy_map_lines, 1000000)
     return galaxy_map.get_galaxy_distance_sum()
+
 
 solution = Solution(
     "Cosmic Expansion",
@@ -21,13 +25,16 @@ solution = Solution(
     part1=_part1,
     part2=_part2,
     part1_preprocess=_preprocess,
-    part2_preprocess=_preprocess
+    part2_preprocess=_preprocess,
 )
+
 
 class GalaxyMap:
     def __init__(self, galaxy_map: list[str], extension_rate: int):
         self._galaxy_map = Matrix(galaxy_map)
-        self._row_to_expand, self._column_to_expand = self._get_galaxy_map_extensions(galaxy_map)
+        self._row_to_expand, self._column_to_expand = self._get_galaxy_map_extensions(
+            galaxy_map
+        )
         self._extension_rate = extension_rate
 
     @staticmethod
@@ -57,8 +64,12 @@ class GalaxyMap:
                 if x in self._column_to_expand:
                     offset_x += 1
                 if cell == _galaxy:
-                    galaxies.append((x + offset_x * (self._extension_rate - 1), y + offset_y * (self._extension_rate - 1)))
-
+                    galaxies.append(
+                        (
+                            x + offset_x * (self._extension_rate - 1),
+                            y + offset_y * (self._extension_rate - 1),
+                        )
+                    )
 
         return galaxies
 
@@ -66,6 +77,8 @@ class GalaxyMap:
         galaxies = self._get_galaxies()
         total = 0
         for idx, galaxy in enumerate(galaxies):
-            for other_galaxy in galaxies[idx + 1:]:
-                total += abs(galaxy[0] - other_galaxy[0]) + abs(galaxy[1] - other_galaxy[1])
+            for other_galaxy in galaxies[idx + 1 :]:
+                total += abs(galaxy[0] - other_galaxy[0]) + abs(
+                    galaxy[1] - other_galaxy[1]
+                )
         return total

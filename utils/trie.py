@@ -1,5 +1,7 @@
 from __future__ import annotations
+
 _EOW = "##EOW##"
+
 
 class Trie:
     def __init__(self):
@@ -18,7 +20,6 @@ class Trie:
             self._root[first_character] = Trie()
         # noinspection PyProtectedMember
         self._root[first_character]._add_word(word_part[1:], word)
-
 
     def get_words(self):
         out = []
@@ -40,7 +41,7 @@ class Trie:
         else:
             return False
 
-    def stats_with(self, prefix:str) -> list[str]:
+    def stats_with(self, prefix: str) -> list[str]:
         if not prefix:
             return self.get_words()
         else:

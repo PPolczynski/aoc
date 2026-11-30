@@ -6,16 +6,20 @@ _start = "0"
 _end = "9"
 _directions = [(-1, 0), (0, 1), (1, 0), (0, -1)]
 
+
 def _preprocess(input_data: str) -> list[str]:
     return input_data.splitlines()
+
 
 def _part1(topo: list[str]) -> any:
     hiking_guide = HikingGuide(topo)
     return hiking_guide.get_trailheads_score_sum()
 
+
 def _part2(topo: list[str]) -> any:
     hiking_guide = HikingGuide(topo)
     return hiking_guide.get_trailheads_score_distinct_paths_sum()
+
 
 solution = Solution(
     "Hoof It",
@@ -24,8 +28,9 @@ solution = Solution(
     part1=_part1,
     part2=_part2,
     part1_preprocess=_preprocess,
-    part2_preprocess=_preprocess
+    part2_preprocess=_preprocess,
 )
+
 
 class HikingGuide:
     def __init__(self, topographic_map: list[str]):
@@ -52,7 +57,10 @@ class HikingGuide:
         return total
 
     def _dfs(self, coordinate: tuple[int, int], previous_level: int, mem: dict) -> set:
-        if self._topo.is_out_of_bounds(coordinate) or self._topo[coordinate] == _empty_space:
+        if (
+            self._topo.is_out_of_bounds(coordinate)
+            or self._topo[coordinate] == _empty_space
+        ):
             return set()
         elif int(self._topo[coordinate]) - previous_level != 1:
             return set()
@@ -63,12 +71,19 @@ class HikingGuide:
                 x, y = coordinate
                 reachable_ends = set()
                 for dx, dy in _directions:
-                    reachable_ends |= self._dfs((x + dx, y + dy), int(self._topo[coordinate]), mem)
+                    reachable_ends |= self._dfs(
+                        (x + dx, y + dy), int(self._topo[coordinate]), mem
+                    )
                 mem[coordinate] = reachable_ends
             return mem[coordinate]
 
-    def _dfs_paths(self, coordinate: tuple[int, int], previous_level: int, mem: dict) -> int:
-        if self._topo.is_out_of_bounds(coordinate) or self._topo[coordinate] == _empty_space:
+    def _dfs_paths(
+        self, coordinate: tuple[int, int], previous_level: int, mem: dict
+    ) -> int:
+        if (
+            self._topo.is_out_of_bounds(coordinate)
+            or self._topo[coordinate] == _empty_space
+        ):
             return 0
         elif int(self._topo[coordinate]) - previous_level != 1:
             return 0
@@ -79,6 +94,8 @@ class HikingGuide:
                 x, y = coordinate
                 paths = 0
                 for dx, dy in _directions:
-                    paths += self._dfs_paths((x + dx, y + dy), int(self._topo[coordinate]), mem)
+                    paths += self._dfs_paths(
+                        (x + dx, y + dy), int(self._topo[coordinate]), mem
+                    )
                 mem[coordinate] = paths
             return mem[coordinate]

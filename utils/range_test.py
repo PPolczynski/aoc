@@ -146,8 +146,10 @@ class RangeTestCase(unittest.TestCase):
         ]
         for name, ranges, want in tests:
             with self.subTest(name=name, join_adjacent=True):
-                self.assertEqual(Range.simplify_ranges(ranges, join_adjacent=True), want)
+                self.assertEqual(
+                    Range.simplify_ranges(ranges, join_adjacent=True), want
+                )
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     unittest.main()

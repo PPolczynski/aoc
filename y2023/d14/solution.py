@@ -4,18 +4,22 @@ from puzzle import Solution
 _single_rock = "O"
 _empty_space = "."
 
+
 def _preprocess(input_data: str) -> list[str]:
     return input_data.splitlines()
+
 
 def _part1(platform: list[str]) -> any:
     reflector = Reflector(platform)
     reflector.tilt_north()
     return reflector.get_total_load_north_beams()
 
+
 def _part2(platform: list[str]) -> any:
     reflector = Reflector(platform)
     reflector.perform_n_cycles(1000000000)
     return reflector.get_total_load_north_beams()
+
 
 solution = Solution(
     "Parabolic Reflector Dish",
@@ -24,8 +28,9 @@ solution = Solution(
     part1=_part1,
     part2=_part2,
     part1_preprocess=_preprocess,
-    part2_preprocess=_preprocess
+    part2_preprocess=_preprocess,
 )
+
 
 class Reflector:
     def __init__(self, platform: list[str]):
@@ -36,8 +41,10 @@ class Reflector:
             for y, row in enumerate(self._platform.iterate_row()):
                 if row[x] == _single_rock:
                     i = y - 1
-                    while (not self._platform.is_out_of_bounds((x, i))
-                        and self._platform[(x, i)] == _empty_space):
+                    while (
+                        not self._platform.is_out_of_bounds((x, i))
+                        and self._platform[(x, i)] == _empty_space
+                    ):
                         i -= 1
                     self._platform[(x, y)] = _empty_space
                     self._platform[(x, i + 1)] = _single_rock
@@ -47,19 +54,23 @@ class Reflector:
             for x, cell in enumerate(row):
                 if cell == _single_rock:
                     i = x - 1
-                    while (not self._platform.is_out_of_bounds((i, y))
-                        and self._platform[(i, y)] == _empty_space):
+                    while (
+                        not self._platform.is_out_of_bounds((i, y))
+                        and self._platform[(i, y)] == _empty_space
+                    ):
                         i -= 1
                     self._platform[(x, y)] = _empty_space
                     self._platform[(i + 1), y] = _single_rock
 
     def tilt_south(self) -> None:
         for x in range(self._platform.len_x):
-            for y in range(self._platform.len_y - 1, -1 , -1):
+            for y in range(self._platform.len_y - 1, -1, -1):
                 if self._platform[(x, y)] == _single_rock:
                     i = y + 1
-                    while (not self._platform.is_out_of_bounds((x, i))
-                        and self._platform[(x, i)] == _empty_space):
+                    while (
+                        not self._platform.is_out_of_bounds((x, i))
+                        and self._platform[(x, i)] == _empty_space
+                    ):
                         i += 1
                     self._platform[(x, y)] = _empty_space
                     self._platform[(x, i - 1)] = _single_rock
@@ -69,8 +80,10 @@ class Reflector:
             for x in range(self._platform.len_x - 1, -1, -1):
                 if self._platform[(x, y)] == _single_rock:
                     i = x + 1
-                    while (not self._platform.is_out_of_bounds((i, y))
-                        and self._platform[(i, y)] == _empty_space):
+                    while (
+                        not self._platform.is_out_of_bounds((i, y))
+                        and self._platform[(i, y)] == _empty_space
+                    ):
                         i += 1
                     self._platform[(x, y)] = _empty_space
                     self._platform[(i - 1), y] = _single_rock
@@ -81,7 +94,11 @@ class Reflector:
         cycle_found = False
         while cnt <= n - 1:
             self.perform_cycle()
-            picture = "".join(["".join(row) for row in self._platform.iterate_row()]) if not cycle_found else ""
+            picture = (
+                "".join(["".join(row) for row in self._platform.iterate_row()])
+                if not cycle_found
+                else ""
+            )
             if not cycle_found and picture in mem:
                 cycle_found = True
                 cycle_length = cnt - mem[picture]

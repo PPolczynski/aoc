@@ -9,19 +9,10 @@ _empty = "."
 _box_left = "["
 _box_right = "]"
 
-_moves = {
-    "^" : (0, -1),
-    ">" : (1, 0),
-    "v" : (0, 1),
-    "<" : (-1, 0)
-}
+_moves = {"^": (0, -1), ">": (1, 0), "v": (0, 1), "<": (-1, 0)}
 
-_wider = {
-    "." : "..",
-    "@" : "@.",
-    "O" : "[]",
-    "#" : "##"
-}
+_wider = {".": "..", "@": "@.", "O": "[]", "#": "##"}
+
 
 def _preprocess(input_data: str) -> tuple[list[str], list[str]]:
     map_str, moves_str = input_data.split("\n\n")
@@ -29,17 +20,20 @@ def _preprocess(input_data: str) -> tuple[list[str], list[str]]:
     moves = moves_str.splitlines()
     return warehouse_map, moves
 
+
 def _part1(data: tuple[list[str], list[str]]) -> any:
     warehouse_map, moves = data
     warehouse = Warehouse(warehouse_map)
     warehouse.apply_moves(moves)
     return warehouse.get_boxes_coordinates_sum()
 
+
 def _part2(data: tuple[list[str], list[str]]) -> any:
     warehouse_map, moves = data
     warehouse = Warehouse(warehouse_map, True)
     warehouse.apply_moves(moves)
     return warehouse.get_boxes_coordinates_sum()
+
 
 solution = Solution(
     "Warehouse Woes",
@@ -48,11 +42,12 @@ solution = Solution(
     part1=_part1,
     part2=_part2,
     part1_preprocess=_preprocess,
-    part2_preprocess=_preprocess
+    part2_preprocess=_preprocess,
 )
 
+
 class Warehouse:
-    def __init__(self, warehouse: list[str],  is_wide: bool = False):
+    def __init__(self, warehouse: list[str], is_wide: bool = False):
         wide_warehouse = []
         if is_wide:
             for row in warehouse:
@@ -64,11 +59,15 @@ class Warehouse:
         robot_position = self._warehouse.find(_robot)[0]
         for moves in move_groups:
             for move in moves:
-                robot_position = self._move(robot_position, _moves[move]) \
-                    if not self._is_wide else self._move_wide(robot_position, _moves[move])
+                robot_position = (
+                    self._move(robot_position, _moves[move])
+                    if not self._is_wide
+                    else self._move_wide(robot_position, _moves[move])
+                )
 
-
-    def _move(self, position: tuple[int, int], move: tuple[int, int]) -> tuple[int, int]:
+    def _move(
+        self, position: tuple[int, int], move: tuple[int, int]
+    ) -> tuple[int, int]:
         x, y = position
         dx, dy = move
         n_x, n_y = x + dx, y + dy
@@ -88,7 +87,9 @@ class Warehouse:
                 self._warehouse[(x, y)] = _empty
                 return n_x, n_y
 
-    def _move_wide(self, position: tuple[int, int], move: tuple[int, int], is_safe: bool = False) -> tuple[int, int]:
+    def _move_wide(
+        self, position: tuple[int, int], move: tuple[int, int], is_safe: bool = False
+    ) -> tuple[int, int]:
         x, y = position
         dx, dy = move
         next_move = (x + dx, y + dy)
@@ -100,7 +101,10 @@ class Warehouse:
                 self._warehouse[next_move] = symbol
                 self._warehouse[position] = _empty
             else:
-                next_moves = [(x + dx, y + dy), (x + dx + (1 if symbol == _box_left else -1), y + dy)]
+                next_moves = [
+                    (x + dx, y + dy),
+                    (x + dx + (1 if symbol == _box_left else -1), y + dy),
+                ]
                 for n_x, n_y in next_moves:
                     self._move_wide((n_x, n_y), move, True)
                     self._warehouse[(n_x, n_y)] = self._warehouse[(n_x - dx, n_y - dy)]
@@ -109,7 +113,9 @@ class Warehouse:
         else:
             return position
 
-    def is_move_wide_possible(self, position: tuple[int, int], move: tuple[int, int]) -> bool:
+    def is_move_wide_possible(
+        self, position: tuple[int, int], move: tuple[int, int]
+    ) -> bool:
         dx, dy = move
         queue = deque([position])
         while queue:
@@ -130,4 +136,9 @@ class Warehouse:
         return True
 
     def get_boxes_coordinates_sum(self) -> int:
-            return sum([100 * y + x for x, y in self._warehouse.find(_box_left if self._is_wide else _box)])
+        return sum(
+            [
+                100 * y + x
+                for x, y in self._warehouse.find(_box_left if self._is_wide else _box)
+            ]
+        )

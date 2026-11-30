@@ -60,8 +60,12 @@ def _part2(machines: list[Machine]) -> int:
     return 0
 
 
-solution = Solution("Factory", "10", "2025",
-                    part1=_part1,
-                    part2=_part2,
-                    part1_preprocess=_preprocess,
-                    part2_preprocess=_preprocess)
+solution = Solution(
+    "Factory",
+    "10",
+    "2025",
+    part1=_part1,
+    part2=_part2,
+    part1_preprocess=_preprocess,
+    part2_preprocess=_preprocess,
+)

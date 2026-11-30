@@ -4,54 +4,35 @@ from puzzle import Solution
 _start = "S"
 
 _moves = {
-    "S" : {},
-    "." : {},
-    "|" : {
-        (0, 1) : (0, 1),
-        (0, -1) : (0, -1)
-    },
-    "-" : {
-        (1, 0) : (1, 0),
-        (-1, 0) : (-1, 0)
-    },
-    "L" : {
-        (-1, 0) : (0, -1),
-        (0, 1): (1, 0)
-    },
-    "J" : {
-        (1, 0) : (0, -1),
-        (0, 1) : (-1, 0)
-    },
-    "7" : {
-        (1, 0) : (0, 1),
-        (0, -1) : (-1, 0)
-    },
-    "F" : {
-        (-1, 0) : (0, 1),
-        (0, -1) : (1, 0)
-    }
+    "S": {},
+    ".": {},
+    "|": {(0, 1): (0, 1), (0, -1): (0, -1)},
+    "-": {(1, 0): (1, 0), (-1, 0): (-1, 0)},
+    "L": {(-1, 0): (0, -1), (0, 1): (1, 0)},
+    "J": {(1, 0): (0, -1), (0, 1): (-1, 0)},
+    "7": {(1, 0): (0, 1), (0, -1): (-1, 0)},
+    "F": {(-1, 0): (0, 1), (0, -1): (1, 0)},
 }
 
-_inside = {
-    (0, -1) : (1, 0),
-    (0, 1) : (0, 0),
-    (1, 0) : (0, 0),
-    (-1, 0) : (0, 0)
-}
+_inside = {(0, -1): (1, 0), (0, 1): (0, 0), (1, 0): (0, 0), (-1, 0): (0, 0)}
 
 _directions = [(-1, 0), (0, 1), (1, 0), (0, -1)]
 _empty_field = "."
 
+
 def _preprocess(input_data: str) -> list[str]:
     return input_data.splitlines()
+
 
 def _part1(maze_lines: list[str]) -> any:
     maze = Maze(maze_lines)
     return maze.get_furthest_step()
 
+
 def _part2(maze_lines: list[str]) -> any:
     maze = Maze(maze_lines)
     return maze.get_enclosed_tile_count()
+
 
 solution = Solution(
     "Pipe Maze",
@@ -60,8 +41,9 @@ solution = Solution(
     part1=_part1,
     part2=_part2,
     part1_preprocess=_preprocess,
-    part2_preprocess=_preprocess
+    part2_preprocess=_preprocess,
 )
+
 
 class Maze:
     def __init__(self, maze: list[str]):
@@ -72,9 +54,11 @@ class Maze:
             if value == _start:
                 return coordinates
 
-    def _get_loop(self) -> tuple[set[tuple[int, int]], int] :
+    def _get_loop(self) -> tuple[set[tuple[int, int]], int]:
         x, y = self._get_start()
-        moves = list(filter(lambda d:d in _moves[self._maze[(x + d[0], y + d[1])]], _directions))
+        moves = list(
+            filter(lambda d: d in _moves[self._maze[(x + d[0], y + d[1])]], _directions)
+        )
         cursors = list(zip([(x, y)] * len(moves), moves))
         points = {(x, y)}
         cnt = 0
@@ -88,7 +72,9 @@ class Maze:
                     looped = True
                     break
                 pipe = self._maze[nxt]
-                nxt_direction = _moves[pipe][direction] if direction in _moves[pipe] else (0, 0)
+                nxt_direction = (
+                    _moves[pipe][direction] if direction in _moves[pipe] else (0, 0)
+                )
                 new_cursors.append((nxt, nxt_direction))
                 points.add(nxt)
             cursors = new_cursors
@@ -100,7 +86,9 @@ class Maze:
 
     def get_start_pipe(self):
         x, y = self._get_start()
-        moves = list(filter(lambda d: d in _moves[self._maze[(x + d[0], y + d[1])]], _directions))
+        moves = list(
+            filter(lambda d: d in _moves[self._maze[(x + d[0], y + d[1])]], _directions)
+        )
         for pipe in _moves.keys():
             values = set(_moves[pipe].values())
             if all([move in values for move in moves]):
@@ -129,8 +117,10 @@ class Maze:
         # F---7 crosses it twice
         crossing_values = {"F", "7", "|"}
         while not self._maze.is_out_of_bounds((x, y)):
-            crossings_count += 1 \
-                if ((x, y) in polygon and self._maze[(x, y)]
-                    in crossing_values) else 0
+            crossings_count += (
+                1
+                if ((x, y) in polygon and self._maze[(x, y)] in crossing_values)
+                else 0
+            )
             x, y = x + dx, y + dy
         return crossings_count

@@ -56,13 +56,21 @@ def _part2(m: Matrix) -> int:
     end = (m.len_x - 2, m.len_y - 1)
     graph = dict()
     graph[start] = Node(start, set())
-    paths = [(point[1], graph[start]) for point in list(filter(lambda adj: adj[0] != _ROCK, m.adjacent(start)))]
+    paths = [
+        (point[1], graph[start])
+        for point in list(filter(lambda adj: adj[0] != _ROCK, m.adjacent(start)))
+    ]
     while len(paths) > 0:
         point, start_node = paths.pop()
         seen = {start_node.coordinate, point}
         steps = 0
         while True:
-            candidates = list(filter(lambda adj: adj[0] != _ROCK and adj[1] not in seen, m.adjacent(point)))
+            candidates = list(
+                filter(
+                    lambda adj: adj[0] != _ROCK and adj[1] not in seen,
+                    m.adjacent(point),
+                )
+            )
             if len(candidates) == 0:  # this would mean it's a loop shouldn't happen
                 raise RuntimeError("I was wrong it did happened. Loop?")
             elif len(candidates) == 1:
@@ -114,5 +122,5 @@ solution = Solution(
     part1=_part1,
     part2=_part2,
     part1_preprocess=_preprocess,
-    part2_preprocess=_preprocess
+    part2_preprocess=_preprocess,
 )

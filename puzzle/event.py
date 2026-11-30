@@ -1,7 +1,8 @@
 from .solution import Solution
 
-class Event():
-    def __init__(self, solutions: list[Solution], year:str=None):
+
+class Event:
+    def __init__(self, solutions: list[Solution], year: str = None):
         self._solutions = solutions
         if year:
             self._year = year

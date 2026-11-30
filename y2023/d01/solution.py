@@ -2,37 +2,42 @@ from utils.trie import Trie
 from puzzle import Solution
 
 _numbers_map = {
-    "one" : "1",
+    "one": "1",
     "two": "2",
     "three": "3",
     "four": "4",
     "five": "5",
     "six": "6",
-    "seven" : "7",
-    "eight" : "8",
-    "nine" : "9"
+    "seven": "7",
+    "eight": "8",
+    "nine": "9",
 }
+
 
 def _preprocess(input_data: str) -> list[str]:
     return input_data.splitlines()
+
 
 def _part1(document: list[str]) -> any:
     trebuchet = Trebuchet(document)
     return trebuchet.get_calibration()
 
+
 def _part2(document: list[str]) -> any:
     trebuchet = Trebuchet(document)
     return trebuchet.get_calibration_spelled_out()
 
+
 solution = Solution(
-        "Trebuchet?!",
-        "1",
-        "2023",
-        part1=_part1,
-        part2=_part2,
-        part1_preprocess=_preprocess,
-        part2_preprocess=_preprocess
+    "Trebuchet?!",
+    "1",
+    "2023",
+    part1=_part1,
+    part2=_part2,
+    part1_preprocess=_preprocess,
+    part2_preprocess=_preprocess,
 )
+
 
 class Trebuchet:
     def __init__(self, calibration_document: list[str]):
@@ -44,10 +49,17 @@ class Trebuchet:
             self.inverted_trie.add_word(key[::-1])
 
     def get_calibration(self) -> int:
-        return sum([self._get_code_from_line(line) for line in self._calibration_document])
+        return sum(
+            [self._get_code_from_line(line) for line in self._calibration_document]
+        )
 
     def get_calibration_spelled_out(self) -> int:
-        return sum([self._get_code_from_line_spelled_out(line) for line in self._calibration_document])
+        return sum(
+            [
+                self._get_code_from_line_spelled_out(line)
+                for line in self._calibration_document
+            ]
+        )
 
     @staticmethod
     def _get_code_from_line(line: str) -> int:

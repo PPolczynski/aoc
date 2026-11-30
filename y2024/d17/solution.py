@@ -4,16 +4,20 @@ from puzzle import Solution
 
 _octal = 8
 
+
 def _preprocess(input_data: str) -> list[str]:
     return input_data.splitlines()
+
 
 def _part1(lines: list[str]) -> any:
     computer = Computer(lines)
     return ",".join(map(str, computer.run()))
 
+
 def _part2(lines: list[str]) -> any:
     computer = Computer(lines)
     return computer.get_a_returning_copy()[0]
+
 
 solution = Solution(
     "Chronospatial Computer",
@@ -22,12 +26,13 @@ solution = Solution(
     part1=_part1,
     part2=_part2,
     part1_preprocess=_preprocess,
-    part2_preprocess=_preprocess
+    part2_preprocess=_preprocess,
 )
+
 
 class Computer:
     def __init__(self, program: list[str]):
-        a,b,c, _, instructions = program
+        a, b, c, _, instructions = program
         self._a = int(re.findall(r"\d+", a)[0])
         self._b = int(re.findall(r"\d+", b)[0])
         self._c = int(re.findall(r"\d+", c)[0])
@@ -72,7 +77,9 @@ class Computer:
         elif combo == 6:
             return self._c
         else:
-            raise ValueError(f'value {combo} is outside allowed range for combo operand')
+            raise ValueError(
+                f"value {combo} is outside allowed range for combo operand"
+            )
 
     def run_for(self, a, b, c) -> list[int]:
         self._a = a
@@ -92,13 +99,16 @@ class Computer:
         output = self.run_for(int("".join(map(str, current)), _octal), 0, 0)
         if self._instructions == output:
             return {int("".join(map(str, current)), _octal)}
-        elif (idx < len(current) - 1
-              and len(self._instructions) == len(output)
-              and self._instructions[len(self._instructions) - idx:] == output[len(output) - idx:]):
+        elif (
+            idx < len(current) - 1
+            and len(self._instructions) == len(output)
+            and self._instructions[len(self._instructions) - idx :]
+            == output[len(output) - idx :]
+        ):
             out = set()
             for r in range(_octal):
                 current[idx + 1] = r
                 out |= self.brute_force(current, idx + 1)
-            current[idx+ 1] = 0
+            current[idx + 1] = 0
             return out
         return set()

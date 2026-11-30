@@ -50,7 +50,9 @@ class Polygon:
         for y in range(min_y, max_y + 1):
             intersections = self._get_scanline_intersections(y)
 
-            for i in range(0, len(intersections) - 1, 2):  # step 2 to skip even intersections as they are outside
+            for i in range(
+                0, len(intersections) - 1, 2
+            ):  # step 2 to skip even intersections as they are outside
                 for x in range(intersections[i], intersections[i + 1] + 1):
                     points.add((x, y))
 

@@ -35,7 +35,13 @@ _CONJUNCTION_PREFIX = "&"
 
 
 class Module:
-    def __init__(self, label: str, module_type: ModuleType, targets: list[str], transmitter: "Transmitter"):
+    def __init__(
+        self,
+        label: str,
+        module_type: ModuleType,
+        targets: list[str],
+        transmitter: "Transmitter",
+    ):
         self._transmitter = transmitter
         self.label = label
         self._type = module_type
@@ -100,7 +106,9 @@ class Conjunction(Module):
 
     def receive(self, sender: str, pulse_type: Pulse):
         self._memory[sender] = pulse_type
-        all_high = all([last_input == Pulse.HIGH for last_input in self._memory.values()])
+        all_high = all(
+            [last_input == Pulse.HIGH for last_input in self._memory.values()]
+        )
         pulse_to_send = Pulse.LOW if all_high else Pulse.HIGH
         for target in self.targets:
             self._send(target, pulse_to_send)
@@ -138,7 +146,9 @@ class Final(Module):
             if sender not in self.peer_senders_cycle_track:
                 self.peer_senders_cycle_track[sender] = self._transmitter.cycle
             # print(f"{str(action)} {sender} {str(pulse)}-> {target} cycle {self._transmitter.cycle}")
-        all_sender_senders = sum([len(self._transmitter.modules[sender].senders) for sender in self.senders])
+        all_sender_senders = sum(
+            [len(self._transmitter.modules[sender].senders) for sender in self.senders]
+        )
         if all_sender_senders == len(self.peer_senders_cycle_track):
             self.all_high_recorded = True
 
@@ -177,7 +187,9 @@ class Transmitter:
                 self._on_receive[target] = set()
             self._on_receive[target].add(me)
         else:
-            raise NotImplementedError(f"subscribe: {Notification.ON_RECEIVE} not implemented")
+            raise NotImplementedError(
+                f"subscribe: {Notification.ON_RECEIVE} not implemented"
+            )
 
     def _transmit(self):
         if self.lock:
@@ -194,7 +206,9 @@ class Transmitter:
                 self.high_cnt += 1
             if target in self._on_receive:
                 for listeners in self._on_receive[target]:
-                    self.modules[listeners].notify(Notification.ON_RECEIVE, target, sender, pulse)
+                    self.modules[listeners].notify(
+                        Notification.ON_RECEIVE, target, sender, pulse
+                    )
 
         self.lock = False
 
@@ -244,5 +258,5 @@ solution = Solution(
     part1=_part1,
     part2=_part2,
     part1_preprocess=_preprocess,
-    part2_preprocess=_preprocess
+    part2_preprocess=_preprocess,
 )

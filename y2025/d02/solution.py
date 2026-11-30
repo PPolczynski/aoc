@@ -25,14 +25,16 @@ class ProductRange(Range):
         l = len(self.start_str)
         start = self.start
         if l % 2 != 0:
-            start = 10 ** l
+            start = 10**l
             l += 1
             if not self.contains_value(start):
                 return out
         part_l = l // 2
-        mul = (10 ** part_l)
+        mul = 10**part_l
         top_part, bottom_part = start // mul, start % mul
-        if bottom_part > top_part:  # example 16 -> 1 - 6 would result in first candidate 11 which is outside the range
+        if (
+            bottom_part > top_part
+        ):  # example 16 -> 1 - 6 would result in first candidate 11 which is outside the range
             top_part += 1
         while True:
             candidate = top_part * mul + top_part
@@ -57,15 +59,15 @@ class ProductRange(Range):
                 if n == stop_l:
                     break
                 elif l % n != 0:
-                    base = 10 ** n
+                    base = 10**n
                     continue
                 times = l // n
                 candidate = 0
                 for _ in range(times):
-                    candidate *= 10 ** n
+                    candidate *= 10**n
                     candidate += base
                 if candidate > self.end:
-                    base = 10 ** n
+                    base = 10**n
                     continue
                 elif self.contains_value(candidate):
                     out.add(candidate)
@@ -99,5 +101,12 @@ def _part2(product_ranges: list[ProductRange]) -> int:
     return out
 
 
-solution = Solution("Gift Shop", "2", "2025", part1=_part1, part2=_part2, part1_preprocess=_preprocess,
-                    part2_preprocess=_preprocess)
+solution = Solution(
+    "Gift Shop",
+    "2",
+    "2025",
+    part1=_part1,
+    part2=_part2,
+    part1_preprocess=_preprocess,
+    part2_preprocess=_preprocess,
+)
