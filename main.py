@@ -19,7 +19,7 @@ def get_config_value(key: str, arg_value: Optional[str] = None) -> Optional[str]
     return None
 
 
-def main():
+def main() -> int:
     parser = argparse.ArgumentParser(description="Advent of Code runner")
     parser.add_argument("-y", "--year", help="Year to run")
     parser.add_argument("-d", "--day", help="Day to run")
@@ -40,8 +40,8 @@ def main():
 
     registration.register_all(solver)
 
-    solver.solve(args.year, args.day)
+    return solver.solve(args.year, args.day)
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

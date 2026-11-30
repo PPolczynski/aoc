@@ -1,8 +1,16 @@
+from enum import IntFlag
+import sys
 import time
 import traceback
 
 from .event import Event
 from .solution import Solution
+
+
+class ExitStatus(IntFlag):
+    SUCCESS = 0
+    EXECUTION_FAILURE = 1
+    INVALID_SELECTION = 2
 
 
 class Solver:
@@ -13,55 +21,64 @@ class Solver:
     def register(self, event: Event):
         self._events[event.get_year()] = event
 
-    def solve(self, year: str | None = None, day: str | None = None):
+    def solve(self, year: str | None = None, day: str | None = None) -> ExitStatus:
+        if day and not year:
+            print("error: day selection requires a year", file=sys.stderr)
+            return ExitStatus.INVALID_SELECTION
+
         if not year and not day:
+            status = ExitStatus.SUCCESS
             for y in sorted(self._events.keys()):
-                self._solve_year(self._events[y])
-            return
+                status |= self._solve_year(self._events[y])
+            return status
 
         if year not in self._events:
-            print(f"year {year} not implemented")
-            return
+            print(f"error: year {year} not implemented", file=sys.stderr)
+            return ExitStatus.INVALID_SELECTION
 
         y = self._events[year]
         if not day:
-            self._solve_year(y)
-            return
+            return self._solve_year(y)
 
         d = y.get_day(day)
         if d is None:
-            print(f"day {day} in year {year} not implemented")
-            return
+            print(f"error: day {day} in year {year} not implemented", file=sys.stderr)
+            return ExitStatus.INVALID_SELECTION
 
         print(f"Year {year}")
-        self._solve_day(d)
+        return self._solve_day(d)
 
-    def _solve_year(self, event: Event):
+    def _solve_year(self, event: Event) -> ExitStatus:
         print(f"Year {event.get_year()}")
+        status = ExitStatus.SUCCESS
         for d in event.get_solutions():
-            self._solve_day(d)
+            status |= self._solve_day(d)
+        return status
 
-    def _solve_day(self, day: Solution):
+    def _solve_day(self, day: Solution) -> ExitStatus:
         d, y = day.date()
         input_data = self._client.get(y, d)
         if input_data is None:
-            return
+            return ExitStatus.EXECUTION_FAILURE
 
         input_data = self._normalize(input_data)
         print(f"Day {d}: {day.subject()}")
-        self._solve_part("Part 1", input_data, day.part1)
-        self._solve_part("Part 2", input_data, day.part2)
+        part1_status = self._solve_part("Part 1", input_data, day.part1)
+        part2_status = self._solve_part("Part 2", input_data, day.part2)
+        return part1_status | part2_status
 
     @staticmethod
-    def _solve_part(name: str, input_data: str, part_func):
+    def _solve_part(name: str, input_data: str, part_func) -> ExitStatus:
         start = time.time()
         try:
             value = part_func(input_data)
             duration = time.time() - start
             print(f"[{name}]: {value} time: {duration:.6f}s")
+            return ExitStatus.SUCCESS
         except Exception as e:
-            print(f"[{name}] error: {e}")
-            print(traceback.format_exc())
+            print(f"[{name}] error: {e}", file=sys.stderr)
+            traceback.print_exc(file=sys.stderr)
+            return ExitStatus.EXECUTION_FAILURE
 
     @staticmethod
     def _normalize(i: str) -> str:
