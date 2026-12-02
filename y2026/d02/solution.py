@@ -27,29 +27,11 @@ def _distnace_traveled(instructions: str, waypoints: dict[dict[int]]) -> int:
     return distance
 
 
-def _rearange_instructions(instructions: str, waypoints: dict[dict[int]]) -> str:
-    out = []
-    waypoint_cnt = Counter(instructions)
-    curr_waypoint = START
-    while True:
-        distances = sorted(
-            [
-                (distance, next_waypoint)
-                for next_waypoint, distance in waypoints[curr_waypoint].items()
-            ],
-            reverse=True,
-        )
-        for idx, d_w in enumerate(distances):
-            _, next_waypoint = d_w
-            if next_waypoint in waypoint_cnt:
-                out.append((next_waypoint, waypoint_cnt[next_waypoint]))
-                for candidate_waypoint in distances[idx:]:
-                    if candidate_waypoint in waypoint_cnt:
-                        curr_waypoint = candidate_waypoint
-                        break
-        else:
-            break
-    return "".join(char * count for char, count in out)
+def _rearange_instructions(instructions: str, waypoints: dict) -> str:
+    counts = Counter(instructions)
+    distances = waypoints[START]
+    order = sorted(distances, key=distances.get, reverse=True)
+    return "".join(char * counts[char] for char in order)
 
 
 def _preprocess(data: str) -> str:
