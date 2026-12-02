@@ -1,3 +1,5 @@
+from collections import Counter
+
 from puzzle import Solution
 
 WAYPOINTS_LIST = ["r", "o", "y", "g", "b", "v"]
@@ -25,6 +27,31 @@ def _distnace_traveled(instructions: str, waypoints: dict[dict[int]]) -> int:
     return distance
 
 
+def _rearange_instructions(instructions: str, waypoints: dict[dict[int]]) -> str:
+    out = []
+    waypoint_cnt = Counter(instructions)
+    curr_waypoint = START
+    while True:
+        distances = sorted(
+            [
+                (distance, next_waypoint)
+                for next_waypoint, distance in waypoints[curr_waypoint].items()
+            ],
+            reverse=True,
+        )
+        for idx, d_w in enumerate(distances):
+            _, next_waypoint = d_w
+            if next_waypoint in waypoint_cnt:
+                out.append((next_waypoint, waypoint_cnt[next_waypoint]))
+                for candidate_waypoint in distances[idx:]:
+                    if candidate_waypoint in waypoint_cnt:
+                        curr_waypoint = candidate_waypoint
+                        break
+        else:
+            break
+    return "".join(char * count for char, count in out)
+
+
 def _preprocess(data: str) -> str:
     return data.splitlines()[0]
 
@@ -34,7 +61,8 @@ def _part1(data: str) -> int:
 
 
 def _part2(data: str) -> int:
-    raise NotImplementedError("Implement part 2")
+    waypoints = _consturct_waypoints()
+    return _distnace_traveled(_rearange_instructions(data, waypoints), waypoints)
 
 
 solution = Solution(
