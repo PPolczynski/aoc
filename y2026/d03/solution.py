@@ -5,13 +5,12 @@ _EDGES = [(1, 0), (0, 1), (1, 1)]
 _TREE = "#"
 
 
-def _preprocess(data: str) -> list[str]:
+def _preprocess(data: str) -> Matrix:
     return Matrix(data.splitlines(), ".")
 
 
 def _part1(data: Matrix) -> int:
-    width = data.len_x
-    height = data.len_y
+    width, height = data.len_x, data.len_y
     c_x, c_y = 0, 0
     cnt = 0
     while True:
@@ -35,21 +34,20 @@ def _part1(data: Matrix) -> int:
 
 
 def _part2(data: Matrix) -> int:
-    width = data.len_x
-    height = data.len_y
+    width, height = data.len_x, data.len_y
     c_x, c_y = 0, 0
     cnt = 0
     while True:
         if data[(c_x, c_y)] == _TREE:
-            m = max(width - c_x, height - c_y)
+            m = min(width, height - c_y)
             i = 1
             while i < m:
                 r = 0
                 while r < i:
-                    ir = i - r
-                    d2 = (c_x + ir * 1, c_y + ir * 0 + r)
-                    d3 = (c_x + ir * 1 - r, c_y + ir * 1 + r)
-                    d4 = (c_x + ir * 0 - r, c_y + ir * 1)
+                    dx, dy = i - r, r
+                    d2 = (c_x + dx, c_y + dy)
+                    d3 = (c_x + dx - dy, c_y + dy + dx)
+                    d4 = (c_x - dy, c_y + dx)
                     if all(data[c] == _TREE for c in [d2, d3, d4]):
                         cnt += 1
                     r += 1
