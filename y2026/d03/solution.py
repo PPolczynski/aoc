@@ -10,13 +10,11 @@ def _preprocess(data: str) -> list[str]:
 
 
 def _part1(data: Matrix) -> int:
-    print(data)
     width = data.len_x
     height = data.len_y
     c_x, c_y = 0, 0
     cnt = 0
     while True:
-        print(c_x, c_y)
         if data[(c_x, c_y)] == _TREE:
             m = min(width - c_x, height - c_y)
             i = 1
@@ -37,7 +35,33 @@ def _part1(data: Matrix) -> int:
 
 
 def _part2(data: Matrix) -> int:
-    raise NotImplementedError("Implement part 2")
+    width = data.len_x
+    height = data.len_y
+    c_x, c_y = 0, 0
+    cnt = 0
+    while True:
+        if data[(c_x, c_y)] == _TREE:
+            m = max(width - c_x, height - c_y)
+            i = 1
+            while i < m:
+                r = 0
+                while r < i:
+                    ir = i - r
+                    d2 = (c_x + ir * 1, c_y + ir * 0 + r)
+                    d3 = (c_x + ir * 1 - r, c_y + ir * 1 + r)
+                    d4 = (c_x + ir * 0 - r, c_y + ir * 1)
+                    if all(data[c] == _TREE for c in [d2, d3, d4]):
+                        cnt += 1
+                    r += 1
+                i += 1
+        if c_x + 1 < width:
+            c_x += 1
+        elif c_y + 1 < height:
+            c_y += 1
+            c_x = 0
+        else:
+            break
+    return cnt
 
 
 solution = Solution(
