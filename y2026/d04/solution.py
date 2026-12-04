@@ -11,8 +11,8 @@ def _preprocess(data: str) -> list[str]:
     return data.splitlines()
 
 
-def _color_combinations(length: int) -> Iterator[str]:
-    for colors in product(_COLORS, repeat=length):
+def _color_combinations(length: int, colors_set: list[str]) -> Iterator[str]:
+    for colors in product(colors_set, repeat=length):
         yield "".join(colors)
 
 
@@ -25,13 +25,16 @@ def _is_divisor(string1: str, string2: str) -> bool:
 def _shortest_instruction(barcode: str) -> int:
     if not len(barcode):
         return 0
-    if all([c == _illegible for c in barcode]):
+    colors = set(barcode)
+    if len(colors) == 1:
         return 1
+    if _illegible in colors:
+        colors.remove(_illegible)
 
     l = len(barcode)
     i = 1
     while i < l:
-        for c in _color_combinations(i):
+        for c in _color_combinations(i, list(colors)):
             if _is_divisor(c, barcode):
                 return i
         i += 1
