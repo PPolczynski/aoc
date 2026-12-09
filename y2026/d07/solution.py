@@ -74,7 +74,7 @@ def _part1(data: dict[Instruction]) -> tuple[int, int]:
             return midpoint
         raise ValueError("unknown instruction type")
 
-    x,y =dfs("SHOVEL")
+    x, y = dfs("SHOVEL")
     return f"{x},{y}"
 
 
@@ -90,17 +90,17 @@ def _part2(data: list[Instruction]) -> tuple[int, int]:
         coefficients = defaultdict(Fraction)
         if node.kind == InstructionKind.KNOWN:
             # 1 A = (x, y)
-            coefficients[node.label] = Fraction(1) # A
+            coefficients[node.label] = Fraction(1)  # A
             right_hand_side = node.coordinates
         elif node.kind == InstructionKind.DELTA_FROM:
             # A - B = delta
-            coefficients[node.label] = Fraction(1) # A
-            coefficients[node.delta_from] -= Fraction(1) #B
+            coefficients[node.label] = Fraction(1)  # A
+            coefficients[node.delta_from] -= Fraction(1)  # B
             right_hand_side = node.delta
         elif node.kind == InstructionKind.BETWEEN:
             # 2M - A - B = 0
-            coefficients[node.label] = Fraction(2) # M
-            for label in node.between: # A B
+            coefficients[node.label] = Fraction(2)  # M
+            for label in node.between:  # A B
                 coefficients[label] -= Fraction(1)
             right_hand_side = (0, 0)
         else:
