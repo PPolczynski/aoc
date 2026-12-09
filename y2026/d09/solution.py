@@ -1,78 +1,101 @@
 from puzzle import Solution
 from utils.matrix import Matrix
 
+_times = {"|": 2, "-": 3, "F": 5, "7": 7, "L": 11, "J": 13}
+_neighbors = (
+    ("up", 0, -1, {"|", "F", "7"}),
+    ("down", 0, 1, {"|", "J", "L"}),
+    ("left", -1, 0, {"-", "L", "F"}),
+    ("right", 1, 0, {"-", "J", "7"}),
+)
+_connecting = {
+    ("up", "down"): "|",
+    ("left", "right"): "-",
+    ("up", "left"): "J",
+    ("down", "left"): "7",
+    ("up", "right"): "L",
+    ("down", "right"): "F",
+}
+_damaged_trace = "."
+_obstruction = "#"
+
 
 def _preprocess(data: str) -> Matrix:
-    return Matrix(data.splitlines(), "#")
+    return Matrix(data.splitlines(), _obstruction)
 
 
-def _part1(data: Matrix) -> int:
-    while True: # this should only recheck the changed ones
-        updated = []
-        for v, c in data:
-            if v != ".":
-                continue
-            x, y = c
-            up = 1 if data[(x, y - 1)] in {"|", "F", "7", "."} else 0
-            left = 1 if data[(x - 1, y)] in {"-", "L", "F", "."} else 0
-            right = 1 if data[(x + 1, y)] in {"-", "J", "7", "."} else 0
-            down = 1 if data[(x, y + 1)] in {"|", "J", "L", "."} else 0
-            up_k = 1 if data[(x, y - 1)] in {"|", "F", "7"} else 0
-            left_k = 1 if data[(x - 1, y)] in {"-", "L", "F"} else 0
-            right_k = 1 if data[(x + 1, y)] in {"-", "J", "7"} else 0
-            down_k = 1 if data[(x, y + 1)] in {"|", "J", "L"} else 0
-            if up + down + left + right < 2:
-                updated.append(c)
-                data[c] = "#"
-            elif up + down + left + right == 2:
-                updated.append(c)
-                nv = "."
-                if up + down == 2:
-                    nv = "|"
-                elif left + right == 2:
-                    nv = "-"
-                elif left + up == 2:
-                    nv = "J"
-                elif left + down == 2:
-                    nv = "7"
-                elif right + up == 2:
-                    nv = "L"
-                elif right + down == 2:
-                    nv = "F"
-                data[c] = nv
-            elif up_k + down_k + left_k + right_k == 2:
-                updated.append(c)
-                nv = "."
-                if up_k + down_k == 2:
-                    nv = "|"
-                elif left_k + right_k == 2:
-                    nv = "-"
-                elif left_k + up_k == 2:
-                    nv = "J"
-                elif left_k + down_k == 2:
-                    nv = "7"
-                elif right_k + up_k == 2:
-                    nv = "L"
-                elif right_k + down_k == 2:
-                    nv = "F"
-                data[c] = nv
-        # print("***")
-        # print(data)
-        # print("***")
-        if not len(updated):
-            break
+def calculate_time(data: Matrix) -> int:
     total = 0
-    times = {"|": 2, "-": 3, "F": 5, "7": 7, "L": 11, "J": 13}
     for v, c in data:
-        if v in times:
+        if v in _times:
             x, y = c
             f = 1 + y + x * 1000
-            total += f * times[v]
+            total += f * _times[v]
     return total
 
 
+def _deduce(data: Matrix) -> list[tuple[int, int]]:
+    pending = data.find(_damaged_trace)
+    to_visit = set(pending)
+    changed = []
+    while pending:
+        next_pending = []
+        for position in pending:
+            to_visit.remove(position)
+            x, y = position
+            possible = []
+            valid = []
+
+            for direction, dx, dy, valid_conecting in _neighbors:
+                neighbor = data[x + dx, y + dy]
+                if neighbor in valid_conecting:
+                    valid.append(direction)
+                elif neighbor != _damaged_trace:
+                    continue
+                possible.append(direction)
+
+            if len(possible) < 2:
+                trace = _obstruction
+            elif len(possible) == 2:
+                trace = _connecting[tuple(possible)]
+            elif len(valid) == 2:
+                trace = _connecting[tuple(valid)]
+            else:
+                continue
+
+            data[position] = trace
+            changed.append(position)
+
+            for neighbor, neighbor_position in data.adjacent(position):
+                if neighbor == _damaged_trace and neighbor_position not in to_visit:
+                    next_pending.append(neighbor_position)
+                    to_visit.add(neighbor_position)
+        pending = next_pending
+
+    return changed
+
+
+def _part1(data: Matrix) -> int:
+    _deduce(data)
+    return calculate_time(data)
+
+
 def _part2(data: list[str]) -> int:
-    raise NotImplementedError("Implement part 2")
+    # _deduce(data)
+    # start = (0,0)
+    # for v,c in data:
+    #     if v in _times:
+    #         start = c
+    #         break
+    # else:
+    #     raise "bad"
+
+    # seen = set()
+    # def dfs(current: tuple[int, int]):
+    #     if current in seen:
+    #         return
+    #     elif data[current] in _times:
+    return 0
 
 
 solution = Solution(
