@@ -9,6 +9,7 @@ from .d07 import solution as day7
 from .d08 import solution as day8
 from .d09 import solution as day9
 from .d10 import solution as day10
+from .d11 import solution as day11
 
 event = Event(
     [
@@ -22,5 +23,6 @@ event = Event(
         day8.solution,
         day9.solution,
         day10.solution,
+        day11.solution,
     ]
 )
