@@ -1,12 +1,13 @@
 from dataclasses import dataclass
+from collections.abc import Callable
 
 from puzzle import Solution
 
 
 @dataclass(frozen=True)
 class Instruction:
-    apply: callable
-    test: callable
+    apply: Callable
+    test: Callable
 
     @classmethod
     def from_string(cls, instruction: str):
